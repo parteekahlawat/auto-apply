@@ -23,14 +23,19 @@ Everything runs in your browser. There is no server and no account.
 - **Safety** – daily cap, random delays, active hours, one job at a time, a Stop button, **Review mode** (confirm each job) and **Dry run** (run every filter without applying).
 - **History** – every job with the reason it was applied to, skipped, filtered out or failed. Jobs that apply on a company's own website are listed under *External links* so you can apply yourself and tick **I applied**. CSV export included.
 
-## Install (no store needed)
+## Install
 
-1. Download this repository: **Code → Download ZIP** (or grab the zip from the **Releases** page) and unzip it.
+1. **Get the files** – pick one:
+   - **Recommended:** open the [**Releases** page](https://github.com/parteekahlawat/auto-apply/releases) and download `job-auto-apply-v….zip`. Unzip it into a **new folder** (for example `Documents\auto-apply`).
+   - Or [download the repository as a ZIP](https://github.com/parteekahlawat/auto-apply/archive/refs/heads/main.zip) (**Code → Download ZIP**) and unzip it. The folder you get is named after the repository and branch: `auto-apply-main`.
+   - Or, with Git: `git clone https://github.com/parteekahlawat/auto-apply.git`
 2. Open `chrome://extensions` in Chrome and switch on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the unzipped `job-auto-apply` folder – the one that contains `manifest.json`.
+3. Click **Load unpacked** and select the folder that **directly contains `manifest.json`** – for example `auto-apply-main`, or the folder you unzipped the release into. If Chrome says "Manifest file is missing or unreadable", you selected the wrong level (often a parent folder, or a folder nested inside another with the same name): open the folder you picked and go one level in until you can see `manifest.json`.
 4. Pin the extension from the puzzle-piece menu. A **Guide** page opens the first time.
 
-**Updating:** download the new zip, replace the old folder's contents, then click the reload icon on the extension's card at `chrome://extensions`. (Extensions installed this way do not update automatically, and Chrome shows a "developer mode" reminder when it starts.)
+**Keep the folder where it is.** Chrome runs the extension straight from that folder, so don't delete or move it afterwards – move it and the extension disappears, and the profile and history you saved in it are lost (they're tied to the folder's location).
+
+**Updating:** download the new version, copy its files **over the same folder** (replace everything), then click the reload icon on the extension's card at `chrome://extensions`. Your profile, answers and history are kept because the folder is the same. If you'd rather unpack into a new folder, first use **Options → Settings → Export backup** and import it afterwards (backups don't include uploaded resume files, so re-upload those). Extensions installed this way don't update by themselves, and Chrome shows a "developer mode" reminder when it starts.
 
 **Uninstalling:** remove it at `chrome://extensions`. Your data is stored only in that browser profile.
 
@@ -77,7 +82,7 @@ Architecture, file layout, how filters and the answer engine work, where to fix 
 
 ## Reporting problems
 
-Open an issue and use the bug-report template. Include the **Copy debug** text from the History row, and remove anything personal first. Never paste API keys or an exported backup file.
+[Open an issue](https://github.com/parteekahlawat/auto-apply/issues/new/choose) and use the bug-report template. Include the **Copy debug** text from the History row, and remove anything personal first. Never paste API keys or an exported backup file.
 
 ## License
 
