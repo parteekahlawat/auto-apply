@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Auto Apply</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#3e5c4b"/><path d="M24 12.5l10 12.5h-6.2V35.5h-7.6V25H14z" fill="#f4eee2"/></svg>
+      <div><h1>Job Auto Apply</h1><div class="tag">Naukri · Instahyre</div></div>
+    </div>
+  </header>
+
+  <section class="card status-card">
+    <div class="gauge">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="track" cx="50" cy="50" r="40"/>
+        <circle id="ring" class="meter" cx="50" cy="50" r="40"/>
+      </svg>
+      <div class="center"><b id="appliedToday">0</b><span>of <i id="cap">0</i> today</span></div>
+    </div>
+    <div class="side">
+      <div id="status" class="state idle"><span class="dot"></span><span id="statusText">Idle</span></div>
+      <div class="mini"><div><b id="skipped">0</b><span>skipped</span></div><div><b id="failed">0</b><span>failed</span></div></div>
+    </div>
+  </section>
+
+  <div id="msg" class="msg"></div>
+
+  <div id="startBtns">
+    <button id="startNaukri">Start on Naukri</button>
+    <button id="startInsta">Start on Instahyre</button>
+    <p class="hint">On a Naukri search page or an Instahyre Opportunities tab, Start uses that page as it is. Otherwise it searches your preferred titles for you.</p>
+  </div>
+  <button id="stop" class="danger" hidden>Stop</button>
+
+  <footer class="links">
+    <a href="#" id="opts">Options &amp; history</a>
+    <a href="#" id="guide">Guide</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

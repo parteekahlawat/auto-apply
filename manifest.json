@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Job Auto Apply (Naukri & Instahyre)",
+  "version": "1.0.0",
+  "description": "Auto-applies to jobs on Naukri and Instahyre using your saved profile, resumes and an answers bank for screening questions.",
+  "permissions": ["storage", "alarms", "tabs", "unlimitedStorage"],
+  "host_permissions": [
+    "*://*.naukri.com/*",
+    "*://*.instahyre.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Job Auto Apply",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["*://*.naukri.com/*"],
+      "js": [
+        "lib/defaults.js",
+        "content/common.js",
+        "content/answers.js",
+        "content/ui.js",
+        "content/forms.js",
+        "content/naukri.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.instahyre.com/*"],
+      "js": [
+        "lib/defaults.js",
+        "content/common.js",
+        "content/answers.js",
+        "content/ui.js",
+        "content/forms.js",
+        "content/instahyre.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

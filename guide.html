@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Auto Apply – Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#3e5c4b"/><path d="M24 12.5l10 12.5h-6.2V35.5h-7.6V25H14z" fill="#f4eee2"/></svg>
+    <div><h1>Job Auto Apply</h1><div class="tag">User guide</div></div>
+  </div>
+  <button id="openOptions" class="sec">Open options</button>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">A short guide</div>
+  <h2 class="title">Apply to the right jobs, <span class="grad">without the busywork.</span></h2>
+  <p class="lead">Job Auto Apply searches Naukri and Instahyre for the titles and cities you choose, filters out the wrong jobs, answers the screening questions from your profile, and applies — while you stay in control with a daily cap, review mode and a full history.</p>
+  <div class="hero-stats">
+    <div><b>2</b><span>job sites</span></div>
+    <div><b>4</b><span>answer layers</span></div>
+    <div><b>10+</b><span>smart filters</span></div>
+    <div><b>100%</b><span>local data</span></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc glass" id="toc" aria-label="Guide sections">
+    <div class="eyebrow">Contents</div>
+    <a href="#quickstart">01 · Quick start</a>
+    <a href="#features">02 · What it does</a>
+    <a href="#pipeline">03 · How a run works</a>
+    <a href="#answers">04 · How questions are answered</a>
+    <a href="#filters">05 · Filters</a>
+    <a href="#settings">06 · Settings cheat-sheet</a>
+    <a href="#sites">07 · Naukri vs Instahyre</a>
+    <a href="#help">08 · Troubleshooting</a>
+    <a href="#privacy">09 · Privacy &amp; safety</a>
+  </nav>
+
+  <main>
+
+    <!-- 01 -->
+    <section id="quickstart">
+      <div class="eyebrow">01</div>
+      <h3>Quick start</h3>
+      <p class="sub">Ten minutes of setup, then it runs on its own. Log in to Naukri and Instahyre in Chrome first.</p>
+      <ol class="steps">
+        <li><div><h4>Fill in your Profile</h4><p>Options → <b>Profile</b>: name, email, phone, <b>total experience</b>, current &amp; expected CTC (in <b>LPA</b>), notice period, and your skills with years. Watch the <em>setup progress</em> bar at the top.</p></div></li>
+        <li><div><h4>Upload and analyse your resume</h4><p>Options → <b>Resumes &amp; cover letters</b>: upload a PDF/DOCX, then <b>Analyze resume</b> → <b>Apply to profile</b>. It fills skills (with years), education and experience for you. Review the result before saving.</p></div></li>
+        <li><div><h4>Set your job preferences</h4><p>Options → <b>Job preferences</b>: preferred titles, cities, work modes (office / hybrid / remote), words to avoid, experience tolerance. This is what drives both the search and the filters.</p></div></li>
+        <li><div><h4>(Optional) turn on the AI fallback</h4><p>Options → <b>Settings</b>: paste a Claude and/or Gemini key so odd screening questions get answered from your profile instead of waiting for you.</p></div></li>
+        <li><div><h4>Do a dry run first</h4><p>Settings → tick <b>Dry run</b>, then press <b>Start</b> in the popup. Nothing is submitted. In <b>History</b>, <em>Dry run</em> rows are jobs it <em>would</em> apply to and <em>Filtered out</em> rows show what was removed and why.</p></div></li>
+        <li><div><h4>Go live — carefully</h4><p>Untick Dry run. Keep <b>Review mode</b> on for your first 5 jobs and the <b>daily cap</b> at 3–5. Once it behaves, raise the cap and switch review off.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- 02 -->
+    <section id="features">
+      <div class="eyebrow">02</div>
+      <h3>What it does</h3>
+      <div class="cards">
+        <article class="card"><h4>Smart search</h4><p>One search per title × city, or combined searches for several titles and cities at once. Pick any mix of office / hybrid / remote. Instahyre is searched through its own Search Results tab with your filters.</p></article>
+        <article class="card"><h4>Layered filters</h4><p>Title similarity, work mode, location, outside-India, experience range, keywords, companies — and it even reads the job description for "5+ years" requirements.</p></article>
+        <article class="card"><h4>Auto-answers</h4><p>Naukri's recruiter questions are answered from your answers bank, profile rules, then AI, and only then by asking you. What you answer once is remembered.</p></article>
+        <article class="card"><h4>Resume intelligence</h4><p>Reads your resume locally: skills with years from your job dates, total experience, current role, education. Used to answer qualification and experience questions.</p></article>
+        <article class="card"><h4>AI fallback</h4><p>Claude and/or Gemini answer unknown questions using only your facts. Low-confidence answers are ignored — you get asked instead. A credential you don't have gets a truthful "No".</p></article>
+        <article class="card"><h4>Review &amp; dry run</h4><p>Confirm each job before it applies (Review mode), or run every filter without applying (Dry run) to see exactly what would happen.</p></article>
+        <article class="card"><h4>Safety limits</h4><p>Daily cap, random human-like delays, active hours, one job at a time, an instant Stop button on every page it works on.</p></article>
+        <article class="card"><h4>History &amp; debug</h4><p>Every job is logged with the reason it was applied to, skipped, filtered or failed. <b>Copy debug</b> bundles a page snapshot for quick fixes. Export to CSV.</p></article>
+        <article class="card"><h4>Backup</h4><p>Export your profile, settings, answers and history as JSON, import them elsewhere, or wipe everything with one button.</p></article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="pipeline">
+      <div class="eyebrow">03</div>
+      <h3>How a run works</h3>
+      <p class="sub">Every job passes the same gates. Anything that fails a gate is logged with the reason.</p>
+      <div class="flow">
+        <div class="node"><b>1 · Search</b><span>titles × cities × work modes</span></div>
+        <div class="node"><b>2 · Filter the list</b><span>title, mode, location, experience, keywords</span></div>
+        <div class="node"><b>3 · Open the job</b><span>background tab, human-like delay</span></div>
+        <div class="node"><b>4 · Filter the page</b><span>description keywords &amp; "N+ years"</span></div>
+        <div class="node"><b>5 · Apply</b><span>click Apply, answer the chat questions</span></div>
+        <div class="node end"><b>6 · Log</b><span>applied / skipped / filtered / failed</span></div>
+      </div>
+      <p class="note">The run stops by itself when the <b>daily cap</b> is reached, the searches are finished, you press <b>Stop</b>, or you leave the active hours.</p>
+    </section>
+
+    <!-- 04 -->
+    <section id="answers">
+      <div class="eyebrow">04</div>
+      <h3>How questions are answered</h3>
+      <p class="sub">Each screening question walks down this ladder and stops at the first confident answer.</p>
+      <div class="ladder">
+        <div class="rung"><span class="n">1</span><div><h4>Answers bank</h4><p>Exact or close match with a question you answered before (or added by hand).</p></div></div>
+        <div class="rung"><span class="n">2</span><div><h4>Profile rules</h4><p>Years in a skill, total experience, CTC (LPA / rupees / monthly), notice period, relocation, city, education, graduation year, CGPA, contact details. A skill with blank years uses your <b>total experience</b>.</p></div></div>
+        <div class="rung"><span class="n">3</span><div><h4>AI fallback <em>(optional)</em></h4><p>Claude and/or Gemini, told to use only your facts. Answers below 70 % confidence are discarded. If the profile doesn't show a credential or skill, the truthful answer is "No / 0".</p></div></div>
+        <div class="rung"><span class="n">4</span><div><h4>Ask you</h4><p>The tab jumps to the front with an answer panel. Your answer is remembered. If you don't answer in time, the job is skipped.</p></div></div>
+      </div>
+      <p class="note">Why was a question skipped? The History row lists what each layer did, e.g. <code>AI fallback is off</code>, <code>AI error: …</code>, or <code>AI could not answer this from your profile</code>.</p>
+    </section>
+
+    <!-- 05 -->
+    <section id="filters">
+      <div class="eyebrow">05</div>
+      <h3>Filters</h3>
+      <p class="sub">All of these are set in <b>Options → Job preferences</b> unless noted. Jobs they remove show up in History as <em>Filtered out</em>.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Filter</th><th>Runs on</th><th>What it does</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Title similarity</td><td>Results list</td><td>Skips jobs whose title isn't close to a preferred title (0 = off, 1 = strict).</td><td>"Java Developer" skipped for "Python Developer"</td></tr>
+          <tr><td>Unfamiliar words</td><td>Results list</td><td>Skips titles with 2+ words found nowhere in your skills / resume.</td><td>"SAP ABAP", "Salesforce Apex"</td></tr>
+          <tr><td>Work mode</td><td>Results list</td><td>Only the modes you tick (office / hybrid / remote).</td><td>Remote unticked → remote jobs skipped</td></tr>
+          <tr><td>Location</td><td>Results list</td><td>Office &amp; hybrid jobs must be in one of your cities (Bangalore = Bengaluru).</td><td>Mumbai skipped when cities are Bangalore, Pune</td></tr>
+          <tr><td>Outside India</td><td>Results list</td><td>Skips jobs located abroad unless the listing also names one of your cities.</td><td>Bahrain, Dubai, Singapore</td></tr>
+          <tr><td>Experience range</td><td>Results list</td><td>Job's range must fit your total experience ± tolerance.</td><td>"5-8 Yrs" skipped at 2.4 years</td></tr>
+          <tr><td>Keywords &amp; companies</td><td>Results list</td><td>Title must contain / must not contain words; blocked companies.</td><td>"intern", "trainee"</td></tr>
+          <tr><td>Description keywords</td><td>Job page</td><td>Skips jobs whose description contains your blocked words.</td><td>"night shift", "PHP"</td></tr>
+          <tr><td>Description experience</td><td>Job page</td><td>Reads "3+ years", "5-8 yrs", "minimum 4 years" requirements; ignores "preferred" and company boasts.</td><td>"5+ years of experience" skipped at 2.4 years</td></tr>
+          <tr><td>Already applied / external</td><td>Job page</td><td>Skips jobs you already applied to. Jobs that apply on the company website are saved under History → External links for you to do yourself.</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="settings">
+      <div class="eyebrow">06</div>
+      <h3>Settings cheat-sheet</h3>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Setting</th><th>Suggested start</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Daily application cap</td><td>3–5, then 20–30</td><td>Raise it only after a few clean runs.</td></tr>
+          <tr><td>Delay between applications</td><td>6–18 s</td><td>Random in this range. Don't go much lower.</td></tr>
+          <tr><td>Review mode</td><td>On for the first 5 jobs</td><td>Asks you to confirm every job before applying.</td></tr>
+          <tr><td>Dry run</td><td>On for the very first run</td><td>Runs every filter, never clicks Apply.</td></tr>
+          <tr><td>Unknown skill years</td><td>Ask me</td><td>"Answer 0 / No" never reaches the AI and never asks you.</td></tr>
+          <tr><td>Wait for my answer</td><td>120 s</td><td>After this the job is skipped.</td></tr>
+          <tr><td>Max pages per search</td><td>5</td><td>How deep it goes into each result list.</td></tr>
+          <tr><td>Search mode (Job preferences)</td><td>One per title × city</td><td>Combined modes are experimental and fall back automatically.</td></tr>
+          <tr><td>Instahyre source / URL</td><td>Search Results</td><td>Paste your filtered Instahyre URL to use your exact filters.</td></tr>
+          <tr><td>AI fallback</td><td>On, with a key</td><td>Choose which provider is tried first; the other is the backup.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section id="sites">
+      <div class="eyebrow">07</div>
+      <h3>Naukri vs Instahyre</h3>
+      <div class="two">
+        <article class="card"><h4>Naukri</h4>
+          <ul>
+            <li>Searches are built from your titles, cities, experience and "posted within" setting.</li>
+            <li>Each job opens in a background tab; the extension clicks Apply and answers the recruiter chat.</li>
+            <li>Questions use the full answer ladder (bank → profile → AI → you).</li>
+            <li>Jobs that apply on the company's own site can't be automated. They are saved under <b>History → External links</b> so you can apply yourself and tick <b>I applied</b>.</li>
+          </ul></article>
+        <article class="card"><h4>Instahyre</h4>
+          <ul>
+            <li>Works on your Opportunities page: types each title into the search box, then uses the <b>Search Results</b> tab.</li>
+            <li>Instahyre applications need no screening answers.</li>
+            <li>Already on a page with your own filters? Press Start there — it uses that page as it is.</li>
+            <li>Applied jobs and "Not interested" tabs are never touched.</li>
+          </ul></article>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section id="help">
+      <div class="eyebrow">08</div>
+      <h3>Troubleshooting</h3>
+      <details><summary>Nothing happens when I press Start</summary><p>Make sure you are logged in to the site, you have at least one preferred title (Options → Job preferences) and the popup isn't showing a red message. After updating the extension, reload it at <code>chrome://extensions</code>.</p></details>
+      <details><summary>A job failed — what now?</summary><p>Open Options → <b>History</b>, find the row and read the reason. Click <b>Copy debug</b> to copy a snapshot of what the page looked like, then paste it to whoever is maintaining the extension. To retry failed jobs, use <b>Allow retry of failed jobs</b>.</p></details>
+      <details><summary>"Stuck on question" or "chat did not show a usable input"</summary><p>Naukri's chat didn't respond as expected. The debug text shows what was in the input box and whether Save was enabled. Also check on Naukri whether the job actually shows <em>Applied</em>.</p></details>
+      <details><summary>How do I handle jobs that apply on the company's website?</summary><p>Open Options → <b>History</b> and choose <b>External links – still to apply</b> in the filter. Click <b>Open ↗</b> on a row, apply on the company's site yourself, then tick <b>I applied</b>. The job moves to <em>External links – I applied</em>, and the History summary shows how many are done and how many are left. Your ticks are saved and included in the CSV export.</p></details>
+      <details><summary>The jobs I want are being filtered out</summary><p>History → filter <b>Filtered out</b>. Each row names the exact rule. Loosen that one setting (for example lower <em>Title similarity</em>, add a city, or raise <em>Experience tolerance</em>). Filtered jobs can still be applied to later.</p></details>
+      <details><summary>The AI fallback isn't answering</summary><p>Check Settings: the box is ticked, a key is saved, and the model name is valid. The History row's answers say whether the AI was off, errored, or wasn't confident.</p></details>
+      <details><summary>Instahyre can't find the search box or the job cards</summary><p>Instahyre may have changed its layout. The run stops that search and adds a diagnostic row to History — use <b>Copy debug</b> on it.</p></details>
+    </section>
+
+    <!-- 09 -->
+    <section id="privacy">
+      <div class="eyebrow">09</div>
+      <h3>Privacy &amp; safety</h3>
+      <div class="two">
+        <article class="card"><h4>Your data stays local</h4>
+          <ul>
+            <li>Profile, answers, history and files live in your browser only.</li>
+            <li>Nothing is sent anywhere unless you enable the AI fallback.</li>
+            <li>With AI on, the question, options, a profile summary and a <b>redacted</b> resume excerpt (no email, phone, links or name) are sent to the provider you chose.</li>
+            <li>API keys are stored locally and removed from backups.</li>
+          </ul></article>
+        <article class="card"><h4>Use it responsibly</h4>
+          <ul>
+            <li>Both sites restrict automation — keep volumes modest and use your own account.</li>
+            <li>Keep the daily cap and delays sensible; review mode is your safety net.</li>
+            <li>Answers are only as truthful as your profile: keep it accurate.</li>
+            <li><b>Options → Settings → Delete ALL data</b> wipes everything.</li>
+          </ul></article>
+      </div>
+    </section>
+
+    <footer class="foot">Job Auto Apply · runs entirely in your browser · <a href="#quickstart">back to top ↑</a></footer>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

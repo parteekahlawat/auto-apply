@@ -1,0 +1,20 @@
+# build output
+dist/
+*.zip
+
+# data exported from the extension – can contain personal information, never commit
+job-auto-apply-backup*.json
+applications*.csv
+*backup*.json
+
+# local / temporary files
+__*
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.claude/
+
+# editor files
+.vscode/
+.idea/

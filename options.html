@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Auto Apply – Options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#3e5c4b"/><path d="M24 12.5l10 12.5h-6.2V35.5h-7.6V25H14z" fill="#f4eee2"/></svg>
+    <div><h1>Job Auto Apply</h1><div class="tag">Your job application assistant</div></div>
+  </div>
+  <nav id="tabs">
+    <button data-tab="profile" class="active">Profile</button>
+    <button data-tab="prefs">Job preferences</button>
+    <button data-tab="files">Resumes &amp; cover letters</button>
+    <button data-tab="answers">Answers bank</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="history">History</button>
+  </nav>
+  <a class="guide-link" href="guide.html" target="_blank" rel="noopener">Guide</a>
+</header>
+
+<main>
+  <!-- PROFILE -->
+  <section id="tab-profile" class="tab active">
+    <div class="setup" id="setup"></div>
+    <h2>Personal</h2>
+    <div class="grid">
+      <label>First name<input data-path="profile.personal.firstName"></label>
+      <label>Last name<input data-path="profile.personal.lastName"></label>
+      <label>Email<input type="email" data-path="profile.personal.email"></label>
+      <label>Phone<input data-path="profile.personal.phone"></label>
+      <label>Current city<input data-path="profile.personal.city"></label>
+      <label>LinkedIn URL<input data-path="profile.personal.linkedin"></label>
+      <label>GitHub URL<input data-path="profile.personal.github"></label>
+      <label>Portfolio / website<input data-path="profile.personal.portfolio"></label>
+    </div>
+
+    <h2>Work</h2>
+    <div class="grid">
+      <label>Total experience (years)<input type="number" step="0.1" min="0" data-path="profile.work.totalExp"></label>
+      <label>Current title<input data-path="profile.work.currentTitle"></label>
+      <label>Current company<input data-path="profile.work.currentCompany"></label>
+      <label>Current CTC (LPA)<input type="number" step="0.1" min="0" data-path="profile.work.currentCTC"></label>
+      <label>Expected CTC (LPA)<input type="number" step="0.1" min="0" data-path="profile.work.expectedCTC"></label>
+      <label>Notice period (days)<input type="number" min="0" data-path="profile.work.noticePeriodDays"></label>
+      <label class="check"><input type="checkbox" data-path="profile.work.willingToRelocate"> Willing to relocate</label>
+    </div>
+
+    <h2>Skills &amp; years of experience</h2>
+    <p class="hint">Used to answer "How many years of experience in X?". Add aliases with commas, e.g. <code>JavaScript, JS</code>.</p>
+    <div id="skills"></div>
+    <button type="button" id="addSkill" class="sec">+ Add skill</button>
+    <p class="hint">Leave <em>years</em> blank (amber) when you don't know it: the skill then defaults to your <strong>total experience</strong> (shown greyed in the box) – for both "how many years of X?" and "do you have 3+ years of X?". Enter a number to be precise.</p>
+
+    <h2>Education</h2>
+    <p class="hint">Used for questions like highest qualification, graduation year, college name, CGPA, "do you have a B.Tech?". Fill it manually or extract it from your resume (Resumes tab).</p>
+    <div id="education"></div>
+    <button type="button" id="addEdu" class="sec">+ Add education</button>
+
+    <h2>Cover letter template</h2>
+    <p class="hint">Placeholders: <code>{company}</code> <code>{role}</code> <code>{name}</code>. Used for "cover letter" text boxes.</p>
+    <textarea rows="7" data-path="profile.coverLetter"></textarea>
+  </section>
+
+  <!-- PREFERENCES -->
+  <section id="tab-prefs" class="tab">
+    <h2>What to search for</h2>
+    <div class="grid">
+      <label>Preferred job titles <span class="hint">(one per line)</span><textarea rows="5" data-type="lines" data-path="profile.preferences.titles"></textarea></label>
+      <label>Locations <span class="hint">(cities, one per line – office and hybrid jobs must be in one of these)</span><textarea rows="5" data-type="lines" data-path="profile.preferences.locations"></textarea></label>
+      <div class="modes" style="grid-column:1/-1">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px">Work mode <span class="hint">(tick any combination)</span></div>
+        <label class="check" style="display:inline-flex;margin-right:18px"><input type="checkbox" data-path="profile.preferences.workModeOffice"> Work from office</label>
+        <label class="check" style="display:inline-flex;margin-right:18px"><input type="checkbox" data-path="profile.preferences.workModeHybrid"> Hybrid</label>
+        <label class="check" style="display:inline-flex"><input type="checkbox" data-path="profile.preferences.workModeRemote"> Remote</label>
+        <div class="hint">Office / hybrid jobs are searched in each city above and must be located there. Remote jobs are accepted from any city. Tick all three for no work-mode filtering.</div>
+      </div>
+      <label class="check"><input type="checkbox" data-path="profile.preferences.skipOutsideIndia"> Skip jobs located outside India (e.g. Bahrain, Dubai, Singapore)</label>
+      <label style="grid-column:1/-1">Naukri: how to search my titles and cities
+        <select data-path="profile.preferences.naukriSearchMode">
+          <option value="separate">One search per title × city (most reliable)</option>
+          <option value="cities">One search per title, all my cities together (experimental)</option>
+          <option value="all">ONE search for all my titles and all my cities together (experimental)</option>
+        </select>
+        <span class="hint">The combined modes use "title A" OR "title B" and a city list in one Naukri search. If Naukri returns nothing for a combined search, the extension automatically falls back to the separate searches. Every job is still checked against all your filters (title similarity, work mode, location, experience, keywords…).</span>
+      </label>
+      <label>Job posted within (days)
+        <select data-path="profile.preferences.jobAgeDays">
+          <option value="1">1</option><option value="3">3</option><option value="7">7</option><option value="15">15</option><option value="30">30</option>
+        </select>
+      </label>
+      <label>Experience tolerance (± years)<input type="number" min="0" step="0.5" data-path="profile.preferences.expTolerance"></label>
+      <label class="check"><input type="checkbox" data-path="profile.preferences.jdExperienceCheck"> Read the job description and skip jobs that ask for more experience than I have (e.g. "5+ years") – uses my total experience and the tolerance above</label>
+      <label>Title similarity required <span class="hint">(0 = off, 0.5 = loose, 1 = strict)</span><input type="number" min="0" max="1" step="0.1" data-path="profile.preferences.titleMatchMin"></label>
+    </div>
+    <h2>Filters</h2>
+    <div class="grid">
+      <label>Title must contain one of <span class="hint">(optional, one per line)</span><textarea rows="4" data-type="lines" data-path="profile.preferences.includeKeywords"></textarea></label>
+      <label>Skip if title contains <span class="hint">(e.g. intern, trainee)</span><textarea rows="4" data-type="lines" data-path="profile.preferences.excludeKeywords"></textarea></label>
+      <label>Skip if description contains <span class="hint">(e.g. PHP, night shift)</span><textarea rows="4" data-type="lines" data-path="profile.preferences.excludeDescKeywords"></textarea></label>
+      <label>Skip companies <span class="hint">(one per line)</span><textarea rows="4" data-type="lines" data-path="profile.preferences.excludeCompanies"></textarea></label>
+    </div>
+  </section>
+
+  <!-- FILES -->
+  <section id="tab-files" class="tab">
+    <h2>Resumes &amp; cover letters</h2>
+    <p class="hint">Stored locally in your browser (IndexedDB). For a resume, add keywords (comma separated) to use it for matching job titles, e.g. <code>backend, python</code>. The first resume is the default.</p>
+    <div class="grid">
+      <label>Label<input id="fileLabel" placeholder="Backend resume"></label>
+      <label>Type
+        <select id="fileKind"><option value="resume">Resume</option><option value="cover">Cover letter</option></select>
+      </label>
+      <label>Title keywords <span class="hint">(resume only)</span><input id="fileKeywords" placeholder="backend, python"></label>
+      <label>PDF / DOC file<input type="file" id="fileInput" accept=".pdf,.doc,.docx"></label>
+    </div>
+    <button type="button" id="addFile">Upload</button>
+    <table id="fileTable"><thead><tr><th>Label</th><th>Type</th><th>Keywords</th><th>File</th><th>Size</th><th></th></tr></thead><tbody></tbody></table>
+    <p class="hint">Naukri and Instahyre normally use the resume already on your profile there. These files are used when an application form has an upload field.</p>
+
+    <h2>Extract info from your resume</h2>
+    <p class="hint">Reads a resume (PDF, DOCX or TXT) <strong>locally in your browser</strong> and finds your skills (with years estimated from your job dates), total experience, current role, education and contact details. You review the result, then apply it to your profile. The resume text is also kept so the extension can recognise skills you mention (the AI fallback, if enabled, only ever gets a redacted excerpt).</p>
+    <div class="grid">
+      <label>Analyse a stored resume<select id="resumePick"></select></label>
+      <label>…or pick a file now<input type="file" id="resumeFileNow" accept=".pdf,.docx,.txt"></label>
+    </div>
+    <label style="margin-top:10px">…or paste the resume text <span class="hint">(use this for scanned PDFs or old .doc files)</span><textarea id="resumePaste" rows="4"></textarea></label>
+    <div class="row"><button type="button" id="analyzeBtn">Analyze resume</button><span id="analyzeMsg" class="hint"></span></div>
+
+    <div id="resumeResult" hidden>
+      <h2>What was found</h2>
+      <div id="resumeSummary" class="found"></div>
+      <h2>Skills <span class="hint">(untick any you don't want; edit the years)</span></h2>
+      <table id="resSkills"><thead><tr><th></th><th>Skill</th><th>Years</th><th>Basis</th></tr></thead><tbody></tbody></table>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="resumeOverwrite"> Overwrite values already in my profile (otherwise only blanks are filled)</label>
+        <button type="button" id="applyResume">Apply to profile &amp; save</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANSWERS -->
+  <section id="tab-answers" class="tab">
+    <h2>Answers bank</h2>
+    <p class="hint">Question → answer. Matched exactly or fuzzily before anything else. New answers you give during a run are remembered here automatically.</p>
+    <table id="ansTable"><thead><tr><th style="width:55%">Question</th><th>Answer</th><th></th></tr></thead><tbody></tbody></table>
+    <button type="button" id="addAns" class="sec">+ Add answer</button>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <h2>Run settings</h2>
+    <div class="grid">
+      <label>Daily application cap<input type="number" min="1" data-path="settings.dailyCap"></label>
+      <label>Delay between applications – min (s)<input type="number" min="1" max="25" data-path="settings.delayMin"></label>
+      <label>Delay between applications – max (s)<input type="number" min="1" max="25" data-path="settings.delayMax"></label>
+      <label>Max result pages per search<input type="number" min="1" data-path="settings.maxPagesPerSearch"></label>
+      <label style="grid-column:1/-1">Instahyre: my filtered search URL <span class="hint">(optional – paste the address from Instahyre after setting your filters, e.g. job function, location, experience. It is used as-is for every title. Leave blank to build one from your Profile: experience years + each location.)</span>
+        <input data-path="settings.instahyreUrl" placeholder="https://www.instahyre.com/candidate/opportunities/?company_size=0&job_functions=...&location=Bangalore&search=true&years=2">
+      </label>
+      <label>Instahyre: where to apply
+        <select data-path="settings.instahyreSource">
+          <option value="search">Search box → "Search Results" tab, one search per preferred title</option>
+          <option value="both">Search Results for each title + Recommended jobs</option>
+          <option value="opportunities">Recommended jobs only</option>
+        </select>
+      </label>
+      <label>Run only from hour (0–23)<input type="number" min="0" max="23" data-path="settings.hoursStart"></label>
+      <label>…until hour (1–24)<input type="number" min="1" max="24" data-path="settings.hoursEnd"></label>
+      <label>Unknown "years of experience in X" skill
+        <select data-path="settings.unknownSkillPolicy">
+          <option value="ask">Ask me (and remember)</option>
+          <option value="zero">Answer 0 / No</option>
+        </select>
+      </label>
+      <label>Wait for my answer (seconds)<input type="number" min="10" data-path="settings.askTimeoutSec"></label>
+      <label class="check"><input type="checkbox" data-path="settings.reviewMode"> Review mode – ask me to confirm each job before applying</label>
+      <label class="check"><input type="checkbox" data-path="settings.dryRun"> Dry run – apply all filters but never click Apply; History then shows what <em>would</em> be applied to and what was filtered out (and why)</label>
+    </div>
+
+    <h2>Optional: AI fallback for unknown questions</h2>
+    <p class="hint">When on, questions not matched by the bank/profile are sent to Claude and/or Gemini (question, options, a profile summary and a redacted resume excerpt – never your phone, email or name). It is told to answer only from your facts; low-confidence answers fall back to asking you.</p>
+    <div class="grid">
+      <label class="check"><input type="checkbox" data-path="settings.llm.enabled"> Enable AI fallback</label>
+      <label>Try first
+        <select data-path="settings.llm.provider">
+          <option value="anthropic">Claude (Anthropic)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </label>
+      <label>Anthropic API key<input type="password" autocomplete="off" data-path="settings.llm.apiKey"></label>
+      <label>Claude model<input data-path="settings.llm.model"></label>
+      <label>Gemini API key <span class="hint">(from Google AI Studio)</span><input type="password" autocomplete="off" data-path="settings.llm.geminiKey"></label>
+      <label>Gemini model<input data-path="settings.llm.geminiModel"></label>
+      <label class="check"><input type="checkbox" data-path="settings.llm.bestEffort"> Let the AI answer "No / 0" to "do you have &lt;certificate / document / skill&gt;?" questions your profile doesn't show (instead of giving up and asking me)</label>
+    </div>
+    <p class="hint">Fill in one key or both. If both are set, the one chosen above is tried first and the other is the fallback (used when the first fails, is rate-limited, or isn't confident enough).</p>
+
+    <h2>Backup &amp; data</h2>
+    <div class="row">
+      <button type="button" id="exportBtn" class="sec">Export backup (JSON)</button>
+      <label class="btnlike sec">Import backup<input type="file" id="importInput" accept=".json" hidden></label>
+      <button type="button" id="wipeBtn" class="danger">Delete ALL data</button>
+    </div>
+    <p class="hint">Backups include profile, settings, answers and history, but not uploaded files.</p>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="tab-history" class="tab">
+    <h2>Application history</h2>
+    <div class="row">
+      <span id="histSummary" class="hint"></span>
+      <select id="histFilter" style="width:auto">
+        <option value="all">All</option><option value="applied">Applied (by the extension)</option>
+        <option value="external-all">External links – all</option>
+        <option value="external-todo">External links – still to apply</option>
+        <option value="external-done">External links – I applied</option>
+        <option value="dryrun">Dry run (would apply)</option>
+        <option value="filtered">Filtered out by my filters</option><option value="skipped">Skipped</option><option value="failed">Failed</option>
+      </select>
+      <button type="button" id="csvBtn" class="sec">Export CSV</button>
+      <button type="button" id="retryBtn" class="sec">Allow retry of failed jobs</button>
+      <button type="button" id="clearHist" class="danger">Clear history</button>
+    </div>
+    <table id="histTable"><thead><tr><th>When</th><th>Site</th><th>Job</th><th>Company</th><th>Status</th><th>Reason / answers</th><th>My action</th></tr></thead><tbody></tbody></table>
+    <p class="hint">Jobs that apply on the company's own website are listed under <b>External links</b>. Open the job, apply there yourself, then tick <b>I applied</b> so you can see which are done and which are still to do.</p>
+  </section>
+</main>
+
+<div id="savebar">
+  <span id="saveMsg"></span>
+  <button id="saveBtn">Save changes</button>
+</div>
+
+<script src="lib/defaults.js"></script>
+<script src="lib/db.js"></script>
+<script src="lib/vendor/pdf.min.js"></script>
+<script src="lib/resume.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
